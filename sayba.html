@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goodbye</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Inter:wght@200;300&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --paper: #f9f8f5;
+            --ink: #3e3e3e;
+            --ink-faint: #8c8c8c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f2f1ed; /* Slightly darker surrounding */
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* The "Letter" itself */
+        .letter-sheet {
+            background-color: var(--paper);
+            max-width: 550px;
+            width: 100%;
+            padding: 100px 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            position: relative;
+            opacity: 0;
+            animation: sheetAppear 4s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes sheetAppear {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--ink-faint);
+            text-align: center;
+            margin-bottom: 80px;
+            letter-spacing: 0.2rem;
+        }
+
+        .content {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            line-height: 2.4;
+            font-weight: 300;
+            font-style: italic;
+            text-align: left;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: textFade 5s ease forwards;
+        }
+
+        /* Staggered entrance for the lines */
+        .content p:nth-child(1) { animation-delay: 1.5s; }
+        .content p:nth-child(2) { animation-delay: 1.8s; }
+        .content p:nth-child(3) { animation-delay: 2.1s; }
+        .content p:nth-child(4) { animation-delay: 2.4s; }
+        .content p:nth-child(n+5) { animation-delay: 3s; }
+
+        @keyframes textFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .footer {
+            margin-top: 100px;
+            text-align: right;
+            font-family: 'Inter', sans-serif;
+            font-weight: 200;
+            font-size: 0.85rem;
+            letter-spacing: 0.3rem;
+            color: var(--ink-faint);
+            text-transform: uppercase;
+            opacity: 0;
+            animation: textFade 4s ease forwards;
+            animation-delay: 7s;
+        }
+
+        /* Subtle Grain Effect */
+        .letter-sheet::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/soft-wallpaper.png');
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            .letter-sheet { padding: 60px 30px; }
+            .content { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="letter-sheet">
+        <div class="title">—</div>
+
+        <div class="content">
+            <p>I don’t really know how you’ll take this. Maybe it feels unnecessary. Maybe it means nothing. Maybe it even feels a bit strange.</p>
+            
+            <p>But I still wanted to say this once. You seem like a genuinely nice person. I know it might sound odd — we never really talked. But I’ve felt this for a while.</p>
+            
+            <p>I wanted to talk to you since first year, not out of anything else — just normally. But somehow, I never did. And now everything is over.</p>
+            
+            <p>We never really had a conversation, and that’s okay. I just wanted to say that I’ll remember you as someone who was part of these three years. These years meant a lot to me.</p>
+            
+            <p>I wish you happiness, success, and peace ahead. May Allah bless you and your family, and keep you safe from everything bad.</p>
+        </div>
+
+        <div class="footer">
+            Goodbye
+        </div>
+    </div>
+
+</body>
+</html>
